@@ -1,0 +1,25 @@
+name: GLAV Lite check
+description: Start a free GLAV Lite scan of a test site or preview URL, comment on the pull request, and fail when open Critical or High issues exist.
+author: GLAV
+branding:
+  icon: shield
+  color: blue
+inputs:
+  api-token:
+    description: GLAV workspace API token with read, write, and pentests:run.
+    required: true
+  target-url:
+    description: Site URL to test. Use preview to read the pull request preview URL.
+    required: false
+    default: preview
+  use-preview-url:
+    description: When true, ignore target-url and use the pull request preview URL.
+    required: false
+    default: "false"
+  api-url:
+    description: GLAV API origin.
+    required: false
+    default: https://api.glav.ai
+runs:
+  using: node20
+  main: index.mjs

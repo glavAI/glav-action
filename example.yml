@@ -1,0 +1,20 @@
+name: GLAV Lite check
+on:
+  pull_request:
+  deployment_status:
+permissions:
+  contents: read
+  pull-requests: write
+  deployments: read
+  statuses: read
+jobs:
+  glav:
+    if: github.event_name != 'deployment_status' || github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: glavai/glav-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          api-token: ${{ secrets.GLAV_API_TOKEN }}
+          target-url: preview
